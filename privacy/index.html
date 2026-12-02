@@ -5,83 +5,119 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Purrblocks - Privacy Policy</title>
-    <meta name="theme-color" content="#f2efe9">
-    <link rel="icon" type="image/png" href="/purrblocks-support/icon.png">
-    <link rel="apple-touch-icon" href="/purrblocks-support/apple-touch-icon.png">
-    <link rel="stylesheet" href="/purrblocks-support/style.css">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f2efe9" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1e1a16" media="(prefers-color-scheme: dark)">
+    <link rel="icon" type="image/png" href="../icon.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="preload" href="../fonts/figtree-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-    <main>
-        <a href="/purrblocks-support/" class="brand"><img src="/purrblocks-support/icon.png" alt="">Purrblocks</a>
-        <h1>Privacy Policy</h1>
-        <p class="updated">Effective date: December 1, 2026</p>
-        <p>This Privacy Policy describes how Purrblocks ("we", "us", "our"), a game made by Dillon Morrison, collects, uses, and protects information when you use the Purrblocks mobile application ("App").</p>
-        <p>Purrblocks has no accounts. We do not ask for or collect your name, email address, phone number, or contacts.</p>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+        <div class="nav-in">
+            <a href="../" class="brand"><img src="../icon.png" alt="" width="32" height="32">Purrblocks</a>
+            <nav aria-label="Site">
+                <a href="../">Support</a>
+                <a href="../privacy" aria-current="page">Privacy</a>
+                <a href="../terms">Terms</a>
+            </nav>
+        </div>
+    </header>
+    <main id="main" class="legal has-toc">
+        <header class="legal-head">
+            <h1>Privacy Policy</h1>
+            <p class="updated">Effective date: December 1, 2026</p>
+        </header>
+            <nav class="toc" aria-labelledby="toc-title">
+                <h2 id="toc-title">On this page</h2>
+                <ol>
+                    <li><a href="#game-data-stored-on-your-device">1. Game Data Stored on Your Device</a></li>
+                    <li><a href="#advertising-google-admob">2. Advertising (Google AdMob)</a></li>
+                    <li><a href="#purchases-apple-and-revenuecat">3. Purchases (Apple and RevenueCat)</a></li>
+                    <li><a href="#analytics-posthog">4. Analytics (PostHog)</a></li>
+                    <li><a href="#how-we-use-information">5. How We Use Information</a></li>
+                    <li><a href="#childrens-privacy">6. Children's Privacy</a></li>
+                    <li><a href="#data-retention-and-deletion">7. Data Retention and Deletion</a></li>
+                    <li><a href="#your-rights">8. Your Rights</a></li>
+                    <li><a href="#security">9. Security</a></li>
+                    <li><a href="#changes-to-this-policy">10. Changes to This Policy</a></li>
+                    <li><a href="#contact-us">11. Contact Us</a></li>
+                </ol>
+            </nav>
+        <article class="prose">
+            <p>This Privacy Policy describes how Purrblocks ("we", "us", "our"), a game made by Dillon Morrison, collects, uses, and protects information when you use the Purrblocks mobile application ("App").</p>
+            <p>Purrblocks has no accounts. We do not ask for or collect your name, email address, phone number, or contacts.</p>
 
-        <h2>1. Game Data Stored on Your Device</h2>
-        <p>Your game progress, including scores, cats, treats, themes, and settings, is saved in local storage on your device. It is not uploaded to our servers. Deleting the App removes it.</p>
+            <h2 id="game-data-stored-on-your-device">1. Game Data Stored on Your Device</h2>
+            <p>Your game progress, including scores, cats, treats, themes, and settings, is saved in local storage on your device. It is not uploaded to our servers. Deleting the App removes it.</p>
 
-        <h2>2. Advertising (Google AdMob)</h2>
-        <p>The free version of the App shows ads served by Google AdMob. To show and measure ads, AdMob may collect:</p>
-        <ul>
-            <li>Your device's advertising identifier (IDFA), <strong>only if you allow tracking</strong> in Apple's App Tracking Transparency prompt</li>
-            <li>Coarse (approximate) location, such as derived from your IP address</li>
-            <li>Ad interaction data, such as ads shown and tapped</li>
-            <li>Basic device information, such as device model and operating system version</li>
-        </ul>
-        <p><strong>Tracking permission:</strong> On iOS, the App asks for permission through Apple's App Tracking Transparency prompt before the IDFA can be used. If you decline, AdMob does not receive the IDFA. You can change this at any time in your device's Settings under Privacy &amp; Security &gt; Tracking.</p>
-        <p><strong>Consent in the EEA and UK:</strong> If you are in the European Economic Area or the United Kingdom, the App shows Google's consent form (User Messaging Platform) before personalized ads are served. You can choose whether ads may be personalized. Where consent is not given, or where otherwise required, ads may be non-personalized.</p>
-        <p>To learn how Google uses information from apps that use its services, see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a>.</p>
-        <p>If you buy Remove Ads, the App stops showing ads.</p>
+            <h2 id="advertising-google-admob">2. Advertising (Google AdMob)</h2>
+            <p>The free version of the App shows ads served by Google AdMob. To show and measure ads, AdMob may collect:</p>
+            <ul>
+                <li>Your device's advertising identifier (IDFA), <strong>only if you allow tracking</strong> in Apple's App Tracking Transparency prompt</li>
+                <li>Coarse (approximate) location, such as derived from your IP address</li>
+                <li>Ad interaction data, such as ads shown and tapped</li>
+                <li>Basic device information, such as device model and operating system version</li>
+            </ul>
+            <p><strong>Tracking permission:</strong> On iOS, the App asks for permission through Apple's App Tracking Transparency prompt before the IDFA can be used. If you decline, AdMob does not receive the IDFA. You can change this at any time in your device's Settings under Privacy &amp; Security &gt; Tracking.</p>
+            <p><strong>Consent in the EEA and UK:</strong> If you are in the European Economic Area or the United Kingdom, the App shows Google's consent form (User Messaging Platform) before personalized ads are served. You can choose whether ads may be personalized. Where consent is not given, or where otherwise required, ads may be non-personalized.</p>
+            <p>To learn how Google uses information from apps that use its services, see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from sites or apps that use our services</a>.</p>
+            <p>If you buy Remove Ads, the App stops showing ads.</p>
 
-        <h2>3. Purchases (Apple and RevenueCat)</h2>
-        <p>In-app purchases, such as Remove Ads and treat packs, are processed by Apple. We never see or store your payment details.</p>
-        <p>We use RevenueCat to validate purchase receipts and keep track of what you've bought. RevenueCat identifies you with a random, anonymous app user ID, not your name or email. See <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat's privacy policy</a>.</p>
+            <h2 id="purchases-apple-and-revenuecat">3. Purchases (Apple and RevenueCat)</h2>
+            <p>In-app purchases, such as Remove Ads and treat packs, are processed by Apple. We never see or store your payment details.</p>
+            <p>We use RevenueCat to validate purchase receipts and keep track of what you've bought. RevenueCat identifies you with a random, anonymous app user ID, not your name or email. See <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat's privacy policy</a>.</p>
 
-        <h2>4. Analytics (PostHog)</h2>
-        <p>We use PostHog to understand how the game is played so we can improve it. The App sends anonymous product-usage events, such as games played, how long sessions and games last, and which features are used. These events are tied to a random anonymous ID generated by the App.</p>
-        <p>Analytics data does not include names or email addresses, and it is not used for tracking across other companies' apps or websites or for advertising.</p>
+            <h2 id="analytics-posthog">4. Analytics (PostHog)</h2>
+            <p>We use PostHog to understand how the game is played so we can improve it. The App sends anonymous product-usage events, such as games played, how long sessions and games last, and which features are used. These events are tied to a random anonymous ID generated by the App.</p>
+            <p>Analytics data does not include names or email addresses, and it is not used for tracking across other companies' apps or websites or for advertising.</p>
 
-        <h2>5. How We Use Information</h2>
-        <ul>
-            <li>To provide the App and save your progress</li>
-            <li>To show ads in the free version and measure their performance</li>
-            <li>To process and restore purchases</li>
-            <li>To understand how the App is used and improve it</li>
-        </ul>
-        <p>We do not sell your personal information.</p>
+            <h2 id="how-we-use-information">5. How We Use Information</h2>
+            <ul>
+                <li>To provide the App and save your progress</li>
+                <li>To show ads in the free version and measure their performance</li>
+                <li>To process and restore purchases</li>
+                <li>To understand how the App is used and improve it</li>
+            </ul>
+            <p>We do not sell your personal information.</p>
 
-        <h2>6. Children's Privacy</h2>
-        <p>The App is not directed to children under 13, and we do not knowingly collect personal information from children under 13. Where required, ads may be non-personalized. If you believe a child has provided us with personal information, contact us and we will delete it.</p>
+            <h2 id="childrens-privacy">6. Children's Privacy</h2>
+            <p>The App is not directed to children under 13, and we do not knowingly collect personal information from children under 13. Where required, ads may be non-personalized. If you believe a child has provided us with personal information, contact us and we will delete it.</p>
 
-        <h2>7. Data Retention and Deletion</h2>
-        <p><strong>On your device:</strong> Delete the App to remove all game data stored on your device.</p>
-        <p><strong>Analytics:</strong> You can email us (see Contact Us below) to request deletion of the analytics data tied to your anonymous ID. Because we don't know who you are, we may ask for details that help us find your data.</p>
-        <p><strong>Purchases and ads:</strong> Purchase records are kept by Apple and RevenueCat, and ad data is handled by Google, under their own policies linked above.</p>
+            <h2 id="data-retention-and-deletion">7. Data Retention and Deletion</h2>
+            <p><strong>On your device:</strong> Delete the App to remove all game data stored on your device.</p>
+            <p><strong>Analytics:</strong> You can email us (see Contact Us below) to request deletion of the analytics data tied to your anonymous ID. Because we don't know who you are, we may ask for details that help us find your data.</p>
+            <p><strong>Purchases and ads:</strong> Purchase records are kept by Apple and RevenueCat, and ad data is handled by Google, under their own policies linked above.</p>
 
-        <h2>8. Your Rights</h2>
-        <p>Depending on where you live, including under the GDPR (EEA and UK) and the CCPA (California), you may have the right to:</p>
-        <ul>
-            <li>Access the personal data held about you</li>
-            <li>Request correction or deletion of your data</li>
-            <li>Object to or restrict certain processing, or withdraw consent</li>
-            <li>Receive a copy of your data</li>
-            <li>Know what data is collected and not be discriminated against for exercising your rights</li>
-        </ul>
-        <p>You can withdraw ad tracking permission at any time in your device's Settings. To exercise any other right, contact us (see Contact Us below). You may also have the right to complain to your local data protection authority.</p>
+            <h2 id="your-rights">8. Your Rights</h2>
+            <p>Depending on where you live, including under the GDPR (EEA and UK) and the CCPA (California), you may have the right to:</p>
+            <ul>
+                <li>Access the personal data held about you</li>
+                <li>Request correction or deletion of your data</li>
+                <li>Object to or restrict certain processing, or withdraw consent</li>
+                <li>Receive a copy of your data</li>
+                <li>Know what data is collected and not be discriminated against for exercising your rights</li>
+            </ul>
+            <p>You can withdraw ad tracking permission at any time in your device's Settings. To exercise any other right, contact us (see Contact Us below). You may also have the right to complain to your local data protection authority.</p>
 
-        <h2>9. Security</h2>
-        <p>We use reasonable measures to protect the information we handle, and we rely on established providers (Apple, Google, RevenueCat, and PostHog) that maintain their own security practices.</p>
+            <h2 id="security">9. Security</h2>
+            <p>We use reasonable measures to protect the information we handle, and we rely on established providers (Apple, Google, RevenueCat, and PostHog) that maintain their own security practices.</p>
 
-        <h2>10. Changes to This Policy</h2>
-        <p>We may update this Privacy Policy from time to time. When we do, we'll change the effective date at the top of this page. Continued use of the App after changes means you accept the updated policy.</p>
+            <h2 id="changes-to-this-policy">10. Changes to This Policy</h2>
+            <p>We may update this Privacy Policy from time to time. When we do, we'll change the effective date at the top of this page. Continued use of the App after changes means you accept the updated policy.</p>
 
-        <h2>11. Contact Us</h2>
-        <!-- REPLACE-ME: support email -->
-        <p>If you have questions about this Privacy Policy or want to make a request, contact us at:<br><a href="mailto:support@REPLACE-ME">support@REPLACE-ME</a></p>
+            <h2 id="contact-us">11. Contact Us</h2>
+            <!-- REPLACE-ME: support email -->
+            <p>If you have questions about this Privacy Policy or want to make a request, contact us at:<br><a href="mailto:support@REPLACE-ME">support@REPLACE-ME</a></p>
+        </article>
     </main>
-    <footer>
-        <a href="/purrblocks-support/">Purrblocks</a><span class="sep">·</span><a href="/purrblocks-support/privacy/">Privacy Policy</a><span class="sep">·</span><a href="/purrblocks-support/terms/">Terms of Use</a>
+    <footer class="foot">
+        <div class="foot-in">
+            <span class="foot-cat"><svg class="cat" aria-hidden="true" focusable="false" viewBox="0 0 40 40"><defs><clipPath id="cf-grey"><rect x="2" y="8" width="36" height="28" rx="8"/></clipPath></defs><path d="M3.5 16 L6.2 3 Q6.8 1.2 8.4 2.3 L16.5 9 H23.5 L31.6 2.3 Q33.2 1.2 33.8 3 L36.5 16Z" fill="#8a98a9"/><rect x="2" y="8" width="36" height="31" rx="8" fill="#6c6c71"/><rect x="2" y="8" width="36" height="28" rx="8" fill="#8a98a9"/><path d="M7.6 9.5 L8.7 4.8 L13.4 8.6Z" fill="#b9999e"/><path d="M32.4 9.5 L31.3 4.8 L26.6 8.6Z" fill="#b9999e"/><g clip-path="url(#cf-grey)"></g><path d="M11.4 22 Q13.8 24.4 16.2 22" stroke="#26170f" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M23.8 22 Q26.2 24.4 28.599999999999998 22" stroke="#26170f" stroke-width="1.4" fill="none" stroke-linecap="round"/><ellipse cx="9.6" cy="27" rx="2.2" ry="1.3" fill="#e0786e" opacity=".28"/><ellipse cx="30.4" cy="27" rx="2.2" ry="1.3" fill="#e0786e" opacity=".28"/><path d="M18.5 25.4 H21.5 L20 27.1Z" fill="#b88389"/><path d="M20 27.1 Q19 29.3 17.1 28.4 M20 27.1 Q21 29.3 22.9 28.4" stroke="#26170f" stroke-width=".9" fill="none" stroke-linecap="round"/><path d="M8.5 25 L3.5 24 M8.5 27.4 L3.8 28.6 M31.5 25 L36.5 24 M31.5 27.4 L36.2 28.6" stroke="#26170f" stroke-width=".7" opacity="0.45" stroke-linecap="round"/></svg></span>
+            <p><a href="../">Purrblocks</a><span class="sep" aria-hidden="true">·</span><a href="../privacy">Privacy Policy</a><span class="sep" aria-hidden="true">·</span><a href="../terms">Terms of Use</a></p>
+        </div>
     </footer>
 </body>
 </html>
