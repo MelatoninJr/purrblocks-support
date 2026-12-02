@@ -1,0 +1,88 @@
+/* Purrblocks support site. Paper palette and Figtree, taken from the game (purrblocks/www/index.html). */
+@font-face{font-family:'Figtree';font-style:normal;font-display:swap;font-weight:600;src:url(fonts/figtree-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/figtree-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-display:swap;font-weight:800;src:url(fonts/figtree-latin-800-normal.woff2) format('woff2')}
+
+:root {
+    --bg: #f2efe9;
+    --surface: #fbf9f5;
+    --bg2: #e9e4db;
+    --ink: #24211d;
+    --muted: #6b6357;
+    --faint: #8a8174;
+    --yarn: #b84b17;
+    --yarn-deep: #9c3f13;
+    --edge: #d3cbbe;
+    --shadow: rgba(60, 40, 20, .12);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Figtree', system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 2rem 1rem;
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+}
+main { max-width: 640px; margin: 0 auto; width: 100%; flex: 1; }
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--ink);
+    text-decoration: none;
+    margin-bottom: 2.5rem;
+}
+.brand img { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 1px 3px var(--shadow); }
+.brand:hover { color: var(--yarn); text-decoration: none; }
+.hero { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.25rem; }
+.hero img { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 2px 8px var(--shadow); }
+h1 { font-size: 2rem; font-weight: 800; line-height: 1.15; margin-bottom: 0.75rem; letter-spacing: -0.01em; }
+.hero h1 { margin-bottom: 0.2rem; }
+.tagline { color: var(--muted); font-size: 1rem; margin: 0; }
+h2 { font-size: 1.15rem; font-weight: 800; margin: 2rem 0 0.6rem; }
+h3 { font-size: 1rem; font-weight: 800; margin-bottom: 0.35rem; }
+p, li { font-size: 0.95rem; color: var(--muted); }
+p { margin-bottom: 0.9rem; }
+ul { margin: 0 0 1rem 1.25rem; }
+li { margin-bottom: 0.35rem; }
+strong { color: var(--ink); font-weight: 800; }
+a { color: var(--yarn); text-decoration: underline; text-underline-offset: 2px; font-weight: 700; }
+a:hover { color: var(--yarn-deep); }
+.updated { font-size: 0.85rem; color: var(--faint); }
+.card {
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    border-radius: 14px;
+    padding: 1rem 1.15rem;
+    margin-bottom: 0.75rem;
+}
+.card p:last-child { margin-bottom: 0; }
+.contact-card {
+    background: var(--surface);
+    border: 1px solid var(--edge);
+    border-radius: 22px;
+    padding: 1.4rem 1.25rem;
+    margin-top: 2rem;
+    text-align: center;
+}
+.contact-card p { margin-bottom: 0.5rem; }
+.contact-card .email { font-size: 1.15rem; font-weight: 800; }
+footer {
+    max-width: 640px;
+    margin: 3.5rem auto 0;
+    width: 100%;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--edge);
+    font-size: 0.85rem;
+    color: var(--faint);
+}
+footer a { color: var(--muted); text-decoration: none; font-weight: 700; }
+footer a:hover { color: var(--yarn); }
+.sep { color: var(--edge); margin: 0 0.5rem; }
