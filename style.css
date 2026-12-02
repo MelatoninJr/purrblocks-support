@@ -146,6 +146,7 @@ a:hover { color: var(--link-hover); }
 .faq summary:hover .chev { background: var(--edge); }
 .faq-body { padding: 0 1.15rem 1.1rem; }
 .faq-body p { font-size: .98rem; max-width: 60ch; }
+.faq-body p + p { margin-top: .7rem; }
 
 .contact-card {
     position: relative; text-align: center;
