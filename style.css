@@ -218,3 +218,9 @@ a:hover { color: var(--link-hover); }
     .nav, .toc, .foot-cat, .skip { display: none; }
     body { background: #fff; }
 }
+
+/* /get: the ad landing page */
+.get-btn { display: inline-block; margin-top: .4rem; padding: .95rem 1.6rem; border-radius: 999px; background: var(--ink); color: var(--bg, #f2efe9); font-weight: 800; font-size: 1.1rem; text-decoration: none; box-shadow: var(--sh-2); }
+.get-btn:hover { color: var(--bg, #f2efe9); opacity: .92; }
+.get-note { margin-top: .6rem; font-size: .95rem; opacity: .75; }
+a.badge { text-decoration: none; }
