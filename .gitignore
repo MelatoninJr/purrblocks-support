@@ -1,0 +1,8 @@
+# local dev store and secrets for the player-grants API (never commit)
+.data/
+.secrets/
+.env
+.env.*
+.vercel
+node_modules/
+.DS_Store

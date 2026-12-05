@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Purrblocks gifts</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+/* Owner-only page: give players gifts (see api/admin.js). Uses the site's palette and font from style.css. */
+body{background:var(--bg) var(--tex);color:var(--ink);min-height:100dvh}
+.wrap{max-width:520px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px max(32px,env(safe-area-inset-bottom))}
+h1{font:800 26px/1.1 'Figtree',system-ui,sans-serif;margin:8px 0 4px;display:flex;align-items:center;gap:10px}
+h1 img{width:34px;height:34px;border-radius:9px}
+h2{font:800 17px/1.2 'Figtree',system-ui,sans-serif;margin:0 0 12px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+.card{background:var(--surface);border-radius:var(--r-lg);padding:18px 16px;box-shadow:var(--sh-2);margin:0 0 16px}
+label{display:block;font:800 12px/1 'Figtree',system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+h2+label,h2+input+label{margin-top:0}
+input,select,textarea{width:100%;min-height:48px;padding:0 14px;border:0;border-radius:var(--r-md);background:var(--bg2);color:var(--ink);
+  font:700 17px/1.2 'Figtree',system-ui,sans-serif;box-shadow:var(--dimple);-webkit-appearance:none;appearance:none}
+textarea{padding:12px 14px;min-height:64px;resize:vertical}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px;background-repeat:no-repeat}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--yarn);outline-offset:0}
+#code{font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
+.btn{display:block;width:100%;min-height:52px;margin-top:18px;border:0;border-radius:var(--r-md);background:var(--yarn);color:#fff;
+  font:800 17px/1 'Figtree',system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 0 #a9461a}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #a9461a}
+.btn[disabled]{opacity:.55}
+.link{background:none;border:0;color:var(--link);font:700 14px/1 'Figtree',system-ui,sans-serif;padding:8px 0;cursor:pointer}
+.msg{min-height:20px;margin-top:12px;font-weight:700;font-size:15px}
+.msg.ok{color:#3c8a4a}.msg.err{color:var(--link)}
+.hint{color:var(--muted);font-size:13px;margin-top:6px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.filter{display:flex;gap:8px;margin-bottom:12px}
+.filter input{min-height:40px;font-size:15px}
+.player{border-top:1px solid var(--line);padding:12px 0 4px}
+.player:first-child{border-top:0;padding-top:0}
+.pcode{font:800 15px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.pcode button{font-family:'Figtree',system-ui,sans-serif}
+.g{display:flex;gap:10px;align-items:flex-start;padding:8px 0}
+.g .what{flex:1;min-width:0}
+.g .what b{display:block;font-size:15px}
+.g .what small{display:block;color:var(--muted);font-size:13px;margin-top:3px;overflow-wrap:anywhere}
+.chip{display:inline-block;font:800 11px/1 'Figtree',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 8px;border-radius:var(--r-pill);background:var(--bg2);color:var(--muted);margin-top:6px}
+.chip.pending{background:#f6dfb5;color:#6b4a0c}.chip.active{background:#cfe8d2;color:#24562e}
+.chip.revoked,.chip.expired{text-decoration:none;opacity:.8}
+@media (prefers-color-scheme:dark){.chip.pending{background:#5a4216;color:#f6dfb5}.chip.active{background:#21442a;color:#cfe8d2}}
+.rv{flex:none;min-height:36px;padding:0 12px;border:0;border-radius:var(--r-pill);background:var(--bg2);color:var(--link);font:800 13px/1 'Figtree',system-ui,sans-serif;cursor:pointer}
+.empty{color:var(--muted);font-size:15px;padding:8px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><img src="/icon.png" alt="">Gifts</h1>
+  <p class="sub">Give a Purrblocks player a little something. They get it the next time they open the game.</p>
+
+  <form class="card" id="signin" autocomplete="on">
+    <h2>Sign in</h2>
+    <input type="text" name="username" value="purrblocks-admin" autocomplete="username" hidden>
+    <label for="tok">Admin token</label>
+    <input id="tok" name="password" type="password" autocomplete="current-password" required>
+    <p class="hint">Kept on this phone only (in this browser). Save it in Passwords when Safari offers.</p>
+    <button class="btn" type="submit">Sign in</button>
+    <p class="msg" id="signMsg" aria-live="polite"></p>
+  </form>
+
+  <div id="app" hidden>
+    <form class="card" id="give" autocomplete="off">
+      <h2>Give a gift</h2>
+      <label for="code">Player code</label>
+      <input id="code" required maxlength="12" placeholder="K7QM-2XPA" autocapitalize="characters" autocorrect="off" spellcheck="false">
+      <p class="hint">The player finds it in the game under More &gt; Privacy &amp; help &gt; Player code (tap to copy).</p>
+      <label for="type">Gift</label>
+      <select id="type">
+        <option value="treats">Treats</option>
+        <option value="cats">Treats worth N cats</option>
+        <option value="unlimited">Unlimited treats for N days</option>
+        <option value="adfree">Ad-free (for keeps)</option>
+        <option value="cat">A specific cat</option>
+      </select>
+      <div id="amountRow">
+        <label for="amount" id="amountLabel">How many treats</label>
+        <input id="amount" type="number" inputmode="numeric" min="1" value="500">
+      </div>
+      <div id="catRow" hidden>
+        <label for="cat">Cat</label>
+        <select id="cat"></select>
+      </div>
+      <label for="message">Message to the player (optional)</label>
+      <input id="message" maxlength="140" placeholder="Thanks for the kind review!">
+      <label for="note">Private note (only you see it)</label>
+      <input id="note" maxlength="200" placeholder="Support email, Dec 4">
+      <button class="btn" type="submit" id="giveBtn">Send gift</button>
+      <p class="msg" id="giveMsg" aria-live="polite"></p>
+    </form>
+
+    <section class="card">
+      <div class="top"><h2>Gifts</h2><button class="link" type="button" id="reload">Refresh</button></div>
+      <div class="filter"><input id="find" placeholder="Filter by player code" autocapitalize="characters" autocorrect="off" spellcheck="false"></div>
+      <div id="list"><p class="empty">Loading…</p></div>
+    </section>
+    <button class="link" type="button" id="signout">Sign out on this phone</button>
+  </div>
+</div>
+<script>
+(() => {
+  /* The game's cats (key, name), for the "A specific cat" gift. A key the game does not know is skipped by the app. */
+  const CATS = [['sphynx','Wonton'],['fold','Button'],['coon','Bramble'],['siamese','Lotus'],['persian','Truffle'],['bengal','Saffron'],
+    ['munchkin','Stubbs'],['ragdoll','Mallow'],['british','Crumpet'],['bombay','Onyx'],['van','Pasha'],['devon','Pixie'],['curl','Fiddle'],
+    ['lykoi','Howl'],['savannah','Zuri'],['chef','Basil'],['sailor','Skipper'],['gardener','Clover'],['painter','Dabs'],['cowboy','Dusty'],
+    ['detective','Clue'],['fire','Blaze'],['dj','Vinyl'],['rain','Puddle'],['astronaut','Comet'],['wizard','Alder'],['pirate','Salt'],
+    ['ninja','Shade'],['knight','Gallant'],['scuba','Marlin'],['galaxy','Nova'],['ghost','Wisp'],['robot','Cog'],['lucky','Lucky'],
+    ['dragon','Ember'],['cloud','Nimbus'],['yarn','Purl'],['king','Peanut'],['bear','Mishka']];
+  const catName = k => (CATS.find(c => c[0] === k) || [k, k])[1];
+  const $ = id => document.getElementById(id);
+  const KEY = 'pb.admin.token';
+  let token = '';
+  try { token = localStorage.getItem(KEY) || ''; } catch(e){}
+
+  const catSel = $('cat');
+  CATS.slice().sort((a, b) => a[1].localeCompare(b[1])).forEach(([k, n]) => { const o = document.createElement('option'); o.value = k; o.textContent = n; catSel.appendChild(o); });
+
+  async function api(method, body){
+    const r = await fetch('/api/admin', { method, headers: Object.assign({ Authorization: 'Bearer ' + token }, body ? { 'Content-Type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+    let j = {};
+    try { j = await r.json(); } catch(e){}
+    if (r.status === 401){ signOut(); throw new Error(j.error || 'Signed out.'); }
+    if (!r.ok) throw new Error(j.error || 'Something went wrong.');
+    return j;
+  }
+  function say(el, text, ok){ el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); }
+  function signOut(){ token = ''; try { localStorage.removeItem(KEY); } catch(e){} $('app').hidden = true; $('signin').hidden = false; }
+
+  $('signin').addEventListener('submit', async e => {
+    e.preventDefault();
+    token = $('tok').value.trim();
+    try { await api('GET'); try { localStorage.setItem(KEY, token); } catch(e){} show(); }
+    catch(err){ say($('signMsg'), err.message || 'Could not sign in.'); }
+  });
+  $('signout').addEventListener('click', signOut);
+
+  /* the form follows the gift type */
+  const AMT = { treats: ['How many treats', 1, 100000, 500], cats: ['How many cats’ worth', 1, 30, 2], unlimited: ['For how many days', 1, 365, 7] };
+  function syncType(){
+    const t = $('type').value, a = AMT[t];
+    $('amountRow').hidden = !a; $('catRow').hidden = t !== 'cat';
+    if (a){ $('amountLabel').textContent = a[0]; $('amount').min = a[1]; $('amount').max = a[2]; $('amount').value = a[3]; }
+  }
+  $('type').addEventListener('change', syncType); syncType();
+
+  $('give').addEventListener('submit', async e => {
+    e.preventDefault();
+    const t = $('type').value, btn = $('giveBtn');
+    const body = { action: 'create', code: $('code').value, type: t, message: $('message').value, note: $('note').value };
+    if (AMT[t]) body.amount = +$('amount').value;
+    if (t === 'cat') body.cat = catSel.value;
+    btn.disabled = true;
+    try {
+      const j = await api('POST', body);
+      say($('giveMsg'), `Sent: ${describe(j.grant)} for ${j.code}. It arrives the next time they open the game.`, true);
+      $('message').value = ''; $('note').value = '';
+      load();
+    } catch(err){ say($('giveMsg'), err.message); }
+    finally { btn.disabled = false; }
+  });
+
+  function describe(g){
+    const n = (g.amount || 0).toLocaleString();
+    return g.type === 'treats' ? `${n} treats` : g.type === 'cats' ? `treats worth ${n} cat${g.amount === 1 ? '' : 's'}`
+      : g.type === 'unlimited' ? `unlimited treats for ${n} day${g.amount === 1 ? '' : 's'}` : g.type === 'adfree' ? 'ad-free' : g.type === 'cat' ? catName(g.cat) : g.type;
+  }
+  const when = ms => new Date(ms).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  function stateText(g){
+    if (g.state === 'pending') return 'Waiting';
+    if (g.state === 'active') return 'Active until ' + when(g.claimedAt + g.amount * 864e5);
+    if (g.state === 'expired') return 'Ended';
+    if (g.state === 'revoked') return 'Revoked';
+    return 'Delivered ' + when(g.claimedAt);
+  }
+
+  let players = [];
+  async function load(){
+    try { players = (await api('GET')).players || []; render(); }
+    catch(err){ $('list').innerHTML = ''; const p = document.createElement('p'); p.className = 'empty'; p.textContent = err.message; $('list').appendChild(p); }
+  }
+  function render(){
+    const f = $('find').value.toUpperCase().replace(/[^0-9A-Z]/g, ''), L = $('list');
+    L.innerHTML = '';
+    const shown = players.filter(p => !f || p.code.replace('-', '').includes(f));
+    if (!shown.length){ const p = document.createElement('p'); p.className = 'empty'; p.textContent = players.length ? 'No player with that code.' : 'No gifts yet.'; L.appendChild(p); return; }
+    for (const p of shown){
+      const box = document.createElement('div'); box.className = 'player';
+      const h = document.createElement('div'); h.className = 'pcode'; h.textContent = p.code;
+      const use = document.createElement('button'); use.type = 'button'; use.className = 'link'; use.textContent = 'Give another';
+      use.addEventListener('click', () => { $('code').value = p.code; $('give').scrollIntoView({ behavior: 'smooth' }); $('code').focus(); });
+      h.appendChild(use); box.appendChild(h);
+      for (const g of p.grants){
+        const row = document.createElement('div'); row.className = 'g';
+        const w = document.createElement('div'); w.className = 'what';
+        const b = document.createElement('b'); b.textContent = describe(g).replace(/^./, c => c.toUpperCase()); w.appendChild(b);
+        const meta = document.createElement('small'); meta.textContent = 'Sent ' + when(g.createdAt) + (g.message ? ` · “${g.message}”` : '') + (g.note ? ` · ${g.note}` : ''); w.appendChild(meta);
+        const chip = document.createElement('span'); chip.className = 'chip ' + g.state; chip.textContent = stateText(g); w.appendChild(chip);
+        row.appendChild(w);
+        if (g.state === 'pending' || g.state === 'active'){
+          const rv = document.createElement('button'); rv.type = 'button'; rv.className = 'rv'; rv.textContent = g.state === 'active' ? 'Stop' : 'Revoke';
+          rv.addEventListener('click', async () => {
+            if (!confirm(`${rv.textContent} ${describe(g)} for ${p.code}?`)) return;
+            rv.disabled = true;
+            try { await api('POST', { action: 'revoke', code: p.code, id: g.id }); load(); } catch(err){ alert(err.message); rv.disabled = false; }
+          });
+          row.appendChild(rv);
+        }
+        box.appendChild(row);
+      }
+      L.appendChild(box);
+    }
+  }
+  $('find').addEventListener('input', render);
+  $('reload').addEventListener('click', load);
+
+  function show(){ $('signin').hidden = true; $('app').hidden = false; $('signMsg').textContent = ''; load(); }
+  if (token) show();
+})();
+</script>
+</body>
+</html>
