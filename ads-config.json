@@ -4,6 +4,9 @@
     "tiktokAppId": "",
     "accessToken": ""
   },
+  "tenjin": {
+    "sdkKey": ""
+  },
   "ads": {
     "v": 1,
     "inter": true,
