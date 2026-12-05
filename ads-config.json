@@ -3,5 +3,17 @@
     "appId": "6840799959",
     "tiktokAppId": "",
     "accessToken": ""
+  },
+  "ads": {
+    "v": 1,
+    "inter": true,
+    "skipGames": 2,
+    "gapSec": 60,
+    "perDay": 20,
+    "afterDecline": true,
+    "rewardedContinue": true,
+    "contMinFrac": 0.5,
+    "nearBest": 0.15,
+    "banner": false
   }
 }
